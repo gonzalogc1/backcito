@@ -1,6 +1,7 @@
 package com.ipn.mx.miniinventario4bm2.core.entidades;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
@@ -21,10 +22,14 @@ public class Categoria implements Serializable {
     //si se llaman igual se puede omitir el nombre
     @Column(name = "idCategoria", nullable = false)
     private Long idCategoria;
+
+    @JsonProperty("nombre")
     @Size(min = 4, max = 50, message = "debe estar entre 4 y 50")
     @Column(length = 50, nullable = false)
     private String nombreCategoria;
-    @Column(length = 100, nullable = false)
+
+    @JsonProperty("descripcion")
+    @Column(length = 250, nullable = false)
     private String descripcionCategoria;
     @Column(name = "create_At", nullable = true)
     private LocalDate createAt;

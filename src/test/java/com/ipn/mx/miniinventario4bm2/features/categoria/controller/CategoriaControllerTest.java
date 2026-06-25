@@ -36,11 +36,11 @@ class CategoriaControllerTest {
     void createShouldAcceptPathWithoutTrailingSlash() throws Exception {
         when(categoriaService.save(any(Categoria.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        mockMvc.perform(post("/v1/categorias/categoria")
+        mockMvc.perform(post("/api/v1/categorias/categoria")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{" +
-                                "\"nombreCategoria\":\"Deportes\"," +
-                                "\"descripcionCategoria\":\"Articulos relacionados con deportes\"," +
+                                "\"nombre\":\"Deportes\"," +
+                                "\"descripcion\":\"Articulos relacionados con deportes\"," +
                                 "\"createAt\":\"2026-04-29\"" +
                                 "}"))
                 .andExpect(status().isCreated());
@@ -52,11 +52,11 @@ class CategoriaControllerTest {
     void createShouldAcceptPathWithTrailingSlash() throws Exception {
         when(categoriaService.save(any(Categoria.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        mockMvc.perform(post("/v1/categorias/categoria/")
+        mockMvc.perform(post("/api/v1/categorias/categoria/")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{" +
-                                "\"nombreCategoria\":\"Deportes\"," +
-                                "\"descripcionCategoria\":\"Articulos relacionados con deportes\"," +
+                                "\"nombre\":\"Deportes\"," +
+                                "\"descripcion\":\"Articulos relacionados con deportes\"," +
                                 "\"createAt\":\"2026-04-29\"" +
                                 "}"))
                 .andExpect(status().isCreated());
@@ -74,11 +74,11 @@ class CategoriaControllerTest {
         when(categoriaService.findById(2L)).thenReturn(existing);
         when(categoriaService.save(any(Categoria.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        mockMvc.perform(put("/v1/categorias/categoria/2")
+        mockMvc.perform(put("/api/v1/categorias/categoria/2")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{" +
-                                "\"nombreCategoria\":\"Deporteees\"," +
-                                "\"descripcionCategoria\":\"Articulos de entretenimiento\"," +
+                                "\"nombre\":\"Deporteees\"," +
+                                "\"descripcion\":\"Articulos de entretenimiento\"," +
                                 "\"createAt\":\"2026-03-29\"" +
                                 "}"))
                 .andExpect(status().isOk());

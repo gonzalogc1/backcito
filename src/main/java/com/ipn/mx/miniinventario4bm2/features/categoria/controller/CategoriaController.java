@@ -7,9 +7,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
 @RestController
-@RequestMapping("/v1/categorias")
+@RequestMapping("/api/v1/categorias")
 
 public class CategoriaController {
     @Autowired
